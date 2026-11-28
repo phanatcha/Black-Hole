@@ -10,7 +10,7 @@ namespace SilkySeal.Kerr.Controls
     /// The plunge, after NASA SVS 14576 (Schnittman &amp; Powell 2024). G lets go: thrust stops and the camera falls freely
     /// from its current motion. 1 and 2 jump 30 M out along the line of sight for a scripted fall that circles the hole and
     /// then plunges (1) or slingshots back out (2). R puts the camera back where it was. Mouse look keeps working; a corner
-    /// readout sets the camera's clock against the far-away one, and H hides it. X takes the disk and hot flow away so the
+    /// readout sets the camera's clock against the far-away one, and H hides it and the closing message. X takes the disk and hot flow away so the
     /// stars show. The fall ends at the inner horizon (near the singularity
     /// at a = 0), where known physics stops, and fades to black.
     /// </summary>
@@ -122,7 +122,7 @@ namespace SilkySeal.Kerr.Controls
             if (Fly != null) Fly.MovementEnabled = true;
         }
 
-        /// <summary>Whether the clock readout shows while falling. The fade and its message show either way.</summary>
+        /// <summary>Whether the clock readout and the closing message show while falling. The fade shows either way.</summary>
         internal bool ReadoutVisible { get; private set; } = true;
 
         internal void ToggleReadout() => ReadoutVisible = !ReadoutVisible;
@@ -203,7 +203,7 @@ namespace SilkySeal.Kerr.Controls
                 GUI.color = new Color(0, 0, 0, Mathf.Clamp01(_fade / FadeSeconds));
                 GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
                 GUI.color = color;
-                GUI.Label(new Rect(16, Screen.height * 0.5f, Screen.width - 32, 40), _ending, _style);
+                if (ReadoutVisible) GUI.Label(new Rect(16, Screen.height * 0.5f, Screen.width - 32, 40), _ending, _style);
             }
             if (ReadoutVisible) GUI.Label(new Rect(16, 16, 640, 80), _readout, _style);
         }
